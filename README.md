@@ -25,8 +25,10 @@ Available scripts:
 
 - `npm run dev` — Start the local development server
 - `npm run typecheck` — Run TypeScript type checks
-- `npm run build` — Create a production build
-- `npm run start` — Serve the production build locally
+- `npm run build` — Generate the static export in `out/`
+- `npm run start` — Serve the Next.js build locally (for non-static checks)
+- `npm run cf:preview` — Build and preview locally with Wrangler
+- `npm run cf:deploy` — Build and deploy to Cloudflare Workers
 
 ## Replacing the Profile Image
 
@@ -73,13 +75,34 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.com
 
 3. Restart the dev server or redeploy.
 
-## Deploying to Vercel
+## Deploying to Cloudflare
 
-1. Push this repository to GitHub, GitLab, or Bitbucket.
-2. Go to [vercel.com](https://vercel.com) and click **Add New → Project**.
-3. Import your repository (Vercel automatically detects Next.js).
-4. Under **Environment Variables**, optionally add:
+This site is configured for static export (`output: "export"` in [`next.config.ts`](next.config.ts)) and **Cloudflare Workers Static Assets** via [`wrangler.jsonc`](wrangler.jsonc), serving the generated `out/` directory with custom security and caching headers from [`public/_headers`](public/_headers).
+
+### Option A: Git-Connected Deploy (Cloudflare Workers Builds)
+
+1. Push this repository to GitHub (or GitLab).
+2. Open the **Cloudflare Dashboard → Workers & Pages → Create → Import a repository**.
+3. Select this repository and configure:
+   - **Build command:** `npm run build`
+   - **Deploy command:** `npx wrangler deploy`
+4. Under **Build variables / Environment variables**, optionally add (these are embedded at build time because the site is statically exported):
+   - `NEXT_PUBLIC_SITE_URL` — your production domain (e.g., `https://hariroka.com`) so `sitemap.xml`, `robots.txt`, and Open Graph metadata use the real URL instead of the `https://example.com` fallback
    - `NEXT_PUBLIC_CONTACT_ENDPOINT` — your form submission endpoint URL
-   - `NEXT_PUBLIC_SITE_URL` — your production domain (for Open Graph, `sitemap.xml`, and `robots.txt`)
-5. Click **Deploy**.
-6. Every subsequent push to your main branch will automatically rebuild and redeploy.
+5. Click **Save and Deploy**. Every push to `main` will automatically rebuild and deploy.
+6. Attach your custom domain under **Settings → Domains & Routes**.
+
+### Option B: CLI Deploy with Wrangler
+
+```bash
+npx wrangler login
+npm run cf:deploy
+```
+
+To preview the static bundle locally via Wrangler before deploying:
+
+```bash
+npm run cf:preview
+```
+
+> **Note:** If you prefer **Cloudflare Pages** instead of Workers, use build command `npm run build` and build output directory `out`. `public/_headers` is applied automatically on both platforms.

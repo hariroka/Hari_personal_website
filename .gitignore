@@ -26,6 +26,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# cloudflare
+.wrangler/
+
 # private source documents (kept locally, not committed)
 /MyResume/
 
