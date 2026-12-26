@@ -88,7 +88,7 @@ export const PERSONAL_INFO = {
   facebookUrl: "https://www.facebook.com/pravatjungroka/",
   resumePath: "/Hari-Bahadur-Roka-Resume.pdf",
   resumeFileName: "Hari-Bahadur-Roka-Resume.pdf",
-  profileImage: "/profile-placeholder.svg",
+  profileImage: "/profile-photo.png",
   footerTagline: "Building Quality. Driving Confidence.",
   availabilityLabel: "Open to international remote leadership & QA consulting",
 };

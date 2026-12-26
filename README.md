@@ -5,7 +5,7 @@ A modern, responsive personal portfolio website for **Hari Bahadur Roka**, QA Te
 ## Features
 
 - Sticky navigation with active section highlighting, mobile drawer menu, and dark/light theme toggle
-- Split-layout hero with replaceable profile photo placeholder and animated experience counter
+- Split-layout hero with a professional profile photo and animated experience counter
 - About Me, interactive Technical Expertise (5 categories including AI-Assisted QA as an ongoing development focus), vertical Career Timeline, filterable Project Portfolio, QA Leadership pillars, Education & verified Certifications, Personal Working Philosophy, and Contact section
 - Truthful contact form with validation and optional backend/email endpoint integration (`NEXT_PUBLIC_CONTACT_ENDPOINT`) plus pre-filled email draft fallback
 - Working resume PDF download from `public/Hari-Bahadur-Roka-Resume.pdf`
@@ -30,16 +30,15 @@ Available scripts:
 - `npm run cf:preview` — Build and preview locally with Wrangler
 - `npm run cf:deploy` — Build and deploy to Cloudflare Workers
 
-## Replacing the Profile Image
+## Updating the Profile Image
 
-1. Add your professional portrait image (recommended: square or 4:5 portrait, e.g., `800×900` JPG/WebP/PNG) to `public/profile.jpg`.
-2. Update `profileImage` in [`src/data/portfolio.ts`](src/data/portfolio.ts):
+The current portrait is `public/profile-photo.png`. Replace it with your preferred portrait (recommended: square or 4:5 portrait) and update `profileImage` in [`src/data/portfolio.ts`](src/data/portfolio.ts) if you use a different filename:
 
 ```ts
-profileImage: "/profile.jpg",
+profileImage: "/profile-photo.png",
 ```
 
-3. Remove `public/profile-placeholder.svg` if no longer needed.
+The unused `public/profile-placeholder.svg` can be removed if no longer needed.
 
 ## Updating the Resume PDF
 

@@ -9,7 +9,6 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { HERO_HIGHLIGHTS, PERSONAL_INFO } from "@/data/portfolio";
@@ -156,19 +155,15 @@ export function Hero() {
                 aria-hidden="true"
               />
               <div className="relative overflow-hidden rounded-2xl border border-border-subtle bg-bg-secondary p-4 shadow-card sm:p-5">
-                {/* Profile photo placeholder frame */}
+                {/* Profile photo frame */}
                 <div className="relative overflow-hidden rounded-xl border border-border-subtle bg-bg-primary">
                   <img
                     src={PERSONAL_INFO.profileImage}
-                    alt={`${PERSONAL_INFO.name} — professional profile photo placeholder`}
+                    alt={`${PERSONAL_INFO.name} — professional profile photo`}
                     className="aspect-[16/15] w-full object-cover"
-                    width={480}
-                    height={540}
+                    width={768}
+                    height={768}
                   />
-                  <div className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-bg-primary/85 px-2.5 py-1 text-[11px] font-medium text-accent-teal backdrop-blur-md">
-                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Remote-Ready</span>
-                  </div>
                 </div>
 
                 {/* Identity block */}
