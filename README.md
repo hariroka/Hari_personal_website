@@ -87,7 +87,7 @@ This site is configured for static export (`output: "export"` in [`next.config.t
    - **Build command:** `npm run build`
    - **Deploy command:** `npx wrangler deploy`
 4. Under **Build variables / Environment variables**, optionally add (these are embedded at build time because the site is statically exported):
-   - `NEXT_PUBLIC_SITE_URL` — your production domain (e.g., `https://hariroka.com`) so `sitemap.xml`, `robots.txt`, and Open Graph metadata use the real URL instead of the `https://example.com` fallback
+   - `NEXT_PUBLIC_SITE_URL` — set this to your production domain (e.g., `https://hariroka.com`) before building so `sitemap.xml`, `robots.txt`, and Open Graph metadata use the correct URL. When unset, no sitemap is published.
    - `NEXT_PUBLIC_CONTACT_ENDPOINT` — your form submission endpoint URL
 5. Click **Save and Deploy**. Every push to `main` will automatically rebuild and deploy.
 6. Attach your custom domain under **Settings → Domains & Routes**.
